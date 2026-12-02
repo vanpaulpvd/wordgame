@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Links</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='11' rx='2' fill='%232f6f73'/%3E%3Crect x='3' y='18' width='26' height='11' rx='2' fill='%23d3d6da'/%3E%3Crect x='15' y='13' width='2' height='6' fill='%23787c7e'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #121212;
+    --muted: #6b6f73;
+    --line: #d3d6da;
+    --line-strong: #878a8c;
+    --solved: #2f6f73;      /* calm teal */
+    --revealed: #a6a9ac;    /* muted grey: solved by reveals */
+    --given: #121212;
+    --key: #e3e5e8;
+    --tile: 40px;
+    --gap: 5px;
+    --pad: 4px;
+    --conn: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  header {
+    flex: none;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    padding: 10px 12px 8px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    border-bottom: 1px solid var(--line);
+  }
+  header .title { text-align: center; line-height: 1.15; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  header .date { font-size: 12.5px; color: var(--muted); margin-top: 2px; letter-spacing: 0.01em; }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1.5px solid var(--ink); background: #fff; color: var(--ink);
+    font: 700 16px var(--font); cursor: pointer; padding: 0;
+    display: grid; place-items: center; justify-self: end;
+  }
+  .icon-btn:focus-visible { outline: 2px solid var(--solved); outline-offset: 2px; }
+
+  main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 10px 10px;
+  }
+  #board { display: flex; flex-direction: column; align-items: flex-start; margin: auto 0; }
+  .row {
+    display: flex; gap: var(--gap); justify-content: flex-start;
+    padding: var(--pad); border-radius: 8px; position: relative;
+    cursor: default;
+  }
+  .row.hidden { cursor: pointer; }
+  .row.active { background: #f2f4f5; }
+  .connector { width: 1.5px; height: var(--conn); background: var(--line-strong); opacity: .55;
+    margin-left: calc(var(--pad) + var(--tile) / 2 - 0.75px); }
+  .tile {
+    width: var(--tile); height: var(--tile);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: calc(var(--tile) * 0.5);
+    text-transform: uppercase;
+    border: 2px solid var(--line);
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .12s;
+  }
+  .tile.given { background: var(--given); border-color: var(--given); color: #fff; }
+  .tile.hint { color: var(--ink); border-color: var(--line); background: #f6f7f8; }
+  .tile.typed { border-color: var(--line-strong); }
+  .row.active .tile.cursor { border-color: var(--ink); }
+  .tile.solved { background: var(--solved); border-color: var(--solved); color: #fff; }
+  .tile.revealed { background: var(--revealed); border-color: var(--revealed); color: #fff; }
+  .tile.pop { animation: pop .1s ease-out; }
+  .tile.flip { animation: flip .45s ease-in-out both; }
+  .row.shake { animation: shake .42s ease-in-out; }
+  @keyframes pop { 50% { transform: scale(1.08); } }
+  @keyframes flip {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0); }
+  }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-5px); }
+    40%, 60% { transform: translateX(5px); }
+  }
+
+  #result {
+    text-align: center; margin-top: 18px; opacity: 0;
+    transition: opacity .6s ease .2s; max-width: 420px;
+  }
+  #result.show { opacity: 1; }
+  #result .line { font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+  #result .links {
+    margin-top: 10px; font-size: 14px; color: var(--muted);
+    line-height: 1.7; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px;
+  }
+  #result .links b { color: var(--ink); font-weight: 600; }
+  #result .links .dot { color: var(--line-strong); margin: 0 1px; }
+  #result .later { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  .message { margin: auto; text-align: center; max-width: 320px; color: var(--muted); line-height: 1.5; }
+  .message h2 { color: var(--ink); font-size: 20px; margin: 0 0 6px; }
+
+  #keyboard {
+    flex: none; width: 100%; max-width: 500px; margin: 0 auto;
+    padding: 6px 6px max(10px, env(safe-area-inset-bottom));
+  }
+  #keyboard.hidden { display: none; }
+  .krow { display: flex; justify-content: center; gap: 6px; margin-bottom: 7px; }
+  .krow .spacer { flex: .5; }
+  .key {
+    flex: 1; height: 54px; border: 0; border-radius: 5px;
+    background: var(--key); color: var(--ink);
+    font: 600 14px var(--font); text-transform: uppercase;
+    display: grid; place-items: center; cursor: pointer; padding: 0;
+  }
+  .key.wide { flex: 1.5; font-size: 12px; }
+  .key:active { background: #cfd2d6; }
+  .key svg { width: 22px; height: 22px; }
+
+  /* How-to panel */
+  #help {
+    position: fixed; inset: 0; background: rgba(255,255,255,.6);
+    display: none; align-items: flex-start; justify-content: center; z-index: 10;
+    padding: 56px 14px 14px; backdrop-filter: blur(2px);
+  }
+  #help.open { display: flex; }
+  #help .card {
+    background: #fff; border-radius: 10px; max-width: 420px; width: 100%;
+    padding: 22px 22px 18px; position: relative;
+    box-shadow: 0 6px 30px rgba(0,0,0,.14); line-height: 1.5; font-size: 15px;
+    animation: rise .25s ease-out;
+  }
+  @keyframes rise { from { transform: translateY(8px); opacity: 0; } }
+  #help h2 { margin: 0 0 8px; font-size: 22px; }
+  #help ul { padding-left: 20px; margin: 8px 0; }
+  #help li { margin: 4px 0; }
+  #help .close {
+    position: absolute; top: 10px; right: 12px; border: 0; background: none;
+    font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink); padding: 4px;
+  }
+  #help .example { display: flex; flex-direction: column; align-items: center; margin: 12px 0 6px; --tile: 26px; }
+  #help .example .connector { margin-left: 0; }
+  @media (max-height: 700px) {
+    :root { --pad: 3px; --conn: 6px; }
+    .key { height: 48px; }
+    .krow { margin-bottom: 6px; }
+    main { padding-top: 10px; }
+  }
+  #help .example .tile { font-size: 13px; }
+  #help .small { color: var(--muted); font-size: 13px; }
+
+  @media (min-width: 600px) {
+    main { padding-top: 26px; }
+    .key { height: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile.flip, .row.shake, .tile.pop, #help .card { animation: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span></span>
+  <div class="title">
+    <h1>Links</h1>
+    <div class="date" id="date"></div>
+  </div>
+  <button class="icon-btn" id="helpBtn" aria-label="How to play">?</button>
+</header>
+
+<main id="main">
+  <div id="board" aria-live="polite"></div>
+  <div id="result"></div>
+</main>
+
+<div id="keyboard" aria-label="Keyboard"></div>
+
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="card">
+    <button class="close" id="helpClose" aria-label="Close">×</button>
+    <h2 id="helpTitle">How to play</h2>
+    <div>Each word forms a compound with the word below it.</div>
+    <div class="example" id="example"></div>
+    <ul>
+      <li>You see the first and last words. Each hidden word shows its first letter and length.</li>
+      <li>Tap a row, type a guess, press <b>Enter</b>.</li>
+      <li>A wrong guess reveals one more letter. If every letter is revealed, the word counts as solved.</li>
+      <li>No lives, no timer. Take your time.</li>
+    </ul>
+    <div class="small">A new chain every day at midnight Pacific. Mondays are gentle; weekends are longer.</div>
+  </div>
+</div>
+
+<script src="puzzles.js"></script>
+<script>
+(() => {
+  "use strict";
+  const TZ = "America/Los_Angeles";
+  const KEY = "links-not-a-secret";
+  const STORE = "links";
+  const DAY_MS = 86400000;
+
+  // ---------- data ----------
+  function decode(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function laToday() {
+    // YYYY-MM-DD in Pacific time
+    return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  }
+  const isoToUTC = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const fmtDate = iso => new Date(isoToUTC(iso)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" });
+
+  const DATA = window.LINKS_DATA;
+  const puzzles = decode(DATA.data);
+  const params = new URLSearchParams(location.search);
+  const today = laToday();
+  let index = Math.round((isoToUTC(today) - isoToUTC(DATA.launch)) / DAY_MS); // 0-based
+  if (params.has("p")) index = Math.max(0, parseInt(params.get("p"), 10) - 1); // ?p=N for testing
+  const dateLabel = params.has("p") ? fmtDate(new Date(isoToUTC(DATA.launch) + index * DAY_MS).toISOString().slice(0, 10)) : fmtDate(today);
+
+  // ---------- storage (today's progress + first-visit flag only) ----------
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
+  function save(s) { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} }
+  const stored = load();
+
+  // ---------- elements ----------
+  const $ = id => document.getElementById(id);
+  const board = $("board"), resultEl = $("result"), kb = $("keyboard"), main = $("main");
+  $("date").textContent = index >= 0 && index < puzzles.length ? `No. ${index + 1} · ${dateLabel}` : dateLabel;
+
+  // ---------- help ----------
+  const help = $("help");
+  function openHelp() { help.classList.add("open"); $("helpClose").focus(); }
+  function closeHelp() { help.classList.remove("open"); const s = load(); s.seenHelp = 1; save(s); }
+  $("helpBtn").onclick = openHelp;
+  $("helpClose").onclick = closeHelp;
+  help.addEventListener("click", e => { if (e.target === help) closeHelp(); });
+  (function example() {
+    const ex = $("example");
+    const rows = [["FIRE", "given"], ["WORK", "solved"], ["SHOP", "solved"]];
+    rows.forEach(([w, cls], i) => {
+      if (i) { const c = document.createElement("div"); c.className = "connector"; ex.appendChild(c); }
+      const r = document.createElement("div"); r.className = "row";
+      for (const ch of w) { const t = document.createElement("div"); t.className = "tile " + cls; t.textContent = ch; r.appendChild(t); }
+      ex.appendChild(r);
+    });
+    const p = document.createElement("div"); p.className = "small"; p.style.marginTop = "6px";
+    p.textContent = "FIREWORK · WORKSHOP"; ex.appendChild(p);
+  })();
+  if (!stored.seenHelp) openHelp();
+
+  // ---------- no puzzle cases ----------
+  function message(title, body) {
+    board.innerHTML = `<div class="message"><h2>${title}</h2>${body}</div>`;
+    kb.classList.add("hidden");
+  }
+  if (index < 0) {
+    message("Almost here", `The first Links puzzle arrives ${fmtDate(DATA.launch)}.`);
+    return;
+  }
+  if (index >= puzzles.length) {
+    message("Out of puzzles", "You've played every chain we have. New ones are on the way. Check back soon.");
+    return;
+  }
+
+  // ---------- game state ----------
+  const words = puzzles[index].w;
+  const last = words.length - 1;
+  // per word: revealed letter count (>=1), status: "given" | "open" | "solved" | "revealed"
+  let state;
+  if (stored.day === index && stored.revealed && stored.revealed.length === words.length) {
+    state = { revealed: stored.revealed, status: stored.status };
+  } else {
+    state = {
+      revealed: words.map(w => 1),
+      status: words.map((w, i) => (i === 0 || i === last ? "given" : "open")),
+    };
+  }
+  let active = -1;
+  let typed = ""; // letters typed for the active row (after revealed prefix)
+
+  function persist() {
+    const s = load();
+    s.day = index; s.revealed = state.revealed; s.status = state.status;
+    save(s);
+  }
+  const done = () => state.status.every(s => s !== "open");
+
+  // ---------- layout ----------
+  function sizeTiles() {
+    const rows = words.length;
+    const maxLen = Math.max(...words.map(w => w.length));
+    const cs = getComputedStyle(document.documentElement);
+    const pad = parseFloat(cs.getPropertyValue("--pad")), conn = parseFloat(cs.getPropertyValue("--conn"));
+    const availH = main.clientHeight - 40 - (done() ? 150 : 0);
+    const perRow = (availH - (rows - 1) * conn) / rows - 2 * pad; // tile height that fits
+    const availW = Math.min(main.clientWidth - 24, 460);
+    const byW = (availW - 8 - (maxLen - 1) * 5) / maxLen;
+    const t = Math.max(24, Math.min(46, perRow, byW));
+    document.documentElement.style.setProperty("--tile", t.toFixed(1) + "px");
+  }
+
+  // ---------- render ----------
+  const rowEls = [];
+  function build() {
+    board.innerHTML = "";
+    words.forEach((w, i) => {
+      if (i) { const c = document.createElement("div"); c.className = "connector"; board.appendChild(c); }
+      const r = document.createElement("div");
+      r.className = "row";
+      r.dataset.i = i;
+      for (let k = 0; k < w.length; k++) { const t = document.createElement("div"); t.className = "tile"; r.appendChild(t); }
+      r.addEventListener("click", () => select(i));
+      board.appendChild(r);
+      rowEls[i] = r;
+    });
+  }
+  function paint(i, opts = {}) {
+    const w = words[i], r = rowEls[i], st = state.status[i], rev = state.revealed[i];
+    r.classList.toggle("hidden", st === "open");
+    r.classList.toggle("active", i === active && st === "open");
+    r.setAttribute("aria-label", st === "open" ? `Hidden word, ${w.length} letters, starts with ${w[0]}` : w);
+    [...r.children].forEach((t, k) => {
+      let cls = "tile", ch = "";
+      if (st === "given") { cls += " given"; ch = w[k]; }
+      else if (st === "solved") { cls += " solved"; ch = w[k]; }
+      else if (st === "revealed") { cls += " revealed"; ch = w[k]; }
+      else if (k < rev) { cls += " hint"; ch = w[k]; }
+      else if (i === active && k - rev < typed.length) { cls += " typed"; ch = typed[k - rev]; }
+      if (st === "open" && i === active && k === rev + typed.length) cls += " cursor";
+      if (opts.flipFrom != null && k >= opts.flipFrom && (opts.flipTo == null || k < opts.flipTo)) {
+        cls += " flip";
+        t.style.animationDelay = ((k - opts.flipFrom) * 0.09) + "s";
+      } else t.style.animationDelay = "";
+      if (opts.pop === k) cls += " pop";
+      t.className = cls;
+      t.textContent = ch;
+    });
+  }
+  function paintAll() { words.forEach((_, i) => paint(i)); }
+
+  function nextOpen(from) {
+    for (let k = 1; k <= words.length; k++) {
+      const j = (from + k) % words.length;
+      if (state.status[j] === "open") return j;
+    }
+    return -1;
+  }
+  function select(i) {
+    if (state.status[i] !== "open" || i === active) return;
+    const prev = active; active = i; typed = "";
+    if (prev >= 0) paint(prev);
+    paint(i);
+  }
+
+  // ---------- input ----------
+  function type(ch) {
+    if (active < 0) return;
+    const room = words[active].length - state.revealed[active];
+    if (typed.length >= room) return;
+    typed += ch;
+    paint(active, { pop: state.revealed[active] + typed.length - 1 });
+  }
+  function back() {
+    if (active < 0 || !typed) return;
+    typed = typed.slice(0, -1);
+    paint(active);
+  }
+  let busy = false;
+  function submit() {
+    if (active < 0 || busy) return;
+    const i = active, w = words[i], rev = state.revealed[i];
+    if (typed.length < w.length - rev) {
+      const r = rowEls[i]; r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake");
+      return;
+    }
+    const guess = w.slice(0, rev) + typed;
+    busy = true;
+    if (guess === w) {
+      state.status[i] = "solved"; typed = "";
+      persist();
+      paint(i, { flipFrom: 0 });
+      afterSolve(i, w.length);
+    } else {
+      const r = rowEls[i];
+      r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake");
+      typed = "";
+      setTimeout(() => {
+        state.revealed[i] = Math.min(w.length, rev + 1);
+        if (state.revealed[i] >= w.length) {
+          state.status[i] = "revealed";
+          persist();
+          paint(i, { flipFrom: rev, flipTo: rev + 1 });
+          afterSolve(i, 1);
+        } else {
+          persist();
+          paint(i, { flipFrom: rev, flipTo: rev + 1 });
+          busy = false;
+        }
+      }, 380);
+    }
+  }
+  function afterSolve(i, tiles) {
+    setTimeout(() => {
+      busy = false;
+      if (done()) { active = -1; paintAll(); finish(true); return; }
+      const n = nextOpen(i);
+      active = -1; paint(i);
+      select(n);
+    }, 260 + tiles * 90);
+  }
+
+  // ---------- finish ----------
+  function finish(animate) {
+    kb.classList.add("hidden");
+    const reveals = state.revealed.reduce((a, r, i) => a + (state.status[i] === "given" ? 0 : r - 1), 0);
+    const line = `Solved · ${reveals} reveal${reveals === 1 ? "" : "s"}`;
+    const links = words.slice(0, -1).map((w, i) =>
+      `<span><b>${w}</b><span class="dot">·</span><b>${words[i + 1]}</b></span>`).join("");
+    resultEl.innerHTML = `<div class="line">${line}</div><div class="links">${links}</div>` +
+      `<div class="later">See you tomorrow.</div>`;
+    sizeTiles();
+    requestAnimationFrame(() => resultEl.classList.add("show"));
+    if (!animate) resultEl.style.transition = "none";
+  }
+
+  // ---------- keyboard ----------
+  const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+  const BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5m0-5l-5 5"/></svg>';
+  ROWS.forEach((letters, ri) => {
+    const row = document.createElement("div"); row.className = "krow";
+    if (ri === 1) row.appendChild(Object.assign(document.createElement("div"), { className: "spacer" }));
+    if (ri === 2) row.appendChild(mkKey("enter", "Enter", true));
+    for (const c of letters) row.appendChild(mkKey(c, c));
+    if (ri === 2) row.appendChild(mkKey("back", BACK_SVG, true, "Backspace"));
+    if (ri === 1) row.appendChild(Object.assign(document.createElement("div"), { className: "spacer" }));
+    kb.appendChild(row);
+  });
+  function mkKey(val, label, wide, aria) {
+    const b = document.createElement("button");
+    b.className = "key" + (wide ? " wide" : ""); b.type = "button";
+    b.innerHTML = label; b.setAttribute("aria-label", aria || label);
+    b.addEventListener("click", e => { e.preventDefault(); press(val); b.blur(); });
+    return b;
+  }
+  function press(v) {
+    if (help.classList.contains("open")) return;
+    if (v === "enter") submit();
+    else if (v === "back") back();
+    else type(v.toUpperCase());
+  }
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (help.classList.contains("open")) { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); closeHelp(); } return; }
+    if (e.key === "Enter") { e.preventDefault(); submit(); }
+    else if (e.key === "Backspace") { e.preventDefault(); back(); }
+    else if (/^[a-z]$/i.test(e.key)) type(e.key.toUpperCase());
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const dir = e.key === "ArrowDown" ? 1 : -1;
+      for (let j = active + dir; j >= 0 && j < words.length; j += dir) if (state.status[j] === "open") { select(j); break; }
+    }
+  });
+
+  // ---------- go ----------
+  build();
+  sizeTiles();
+  if (done()) { paintAll(); finish(false); }
+  else { select(nextOpen(0)); paintAll(); }
+  addEventListener("resize", sizeTiles);
+})();
+</script>
+</body>
+</html>
