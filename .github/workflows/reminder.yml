@@ -1,0 +1,39 @@
+name: Daily reminder
+
+on:
+  schedule:
+    # 6:00 AM Pacific. GitHub cron is UTC and often runs a few minutes late, so
+    # we fire ~10 min early at both candidate hours:
+    #   12:50 UTC = 5:50 AM PDT (summer)   13:50 UTC = 5:50 AM PST (winter)
+    # tools/send_reminder.py sends only from the slot that matches today's offset.
+    - cron: "50 12 * * *"
+    - cron: "50 13 * * *"
+  workflow_dispatch: {}   # "Run workflow" button / `gh workflow run reminder.yml` sends a test email
+
+permissions:
+  contents: read
+  actions: write   # lets the job keep this schedule from being auto-disabled
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send reminder
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          GAME_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          CRON: ${{ github.event.schedule }}
+          SEND_HOUR: "6"
+        run: python tools/send_reminder.py
+      - name: Keep schedule alive
+        # GitHub disables scheduled workflows after 60 days without repo activity.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable reminder.yml --repo "${{ github.repository }}" || true
