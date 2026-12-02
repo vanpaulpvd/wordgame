@@ -1,0 +1,908 @@
+# Curated compounds and familiar two-word phrases: HEAD: tail tail ...
+# Meaning: HEAD followed by TAIL is a common compound word or phrase (HEAD+TAIL).
+# Unmarked = very common (easy). tail* = less common (medium). tail! = trickier (hard).
+# tail+ = written as TWO words (open phrase, e.g. ICE CREAM). Puzzles favor one-word
+# compounds: open phrases are used only if unmarked (everyday), at most one per hard
+# puzzle; all of them still count when checking for alternative answers.
+# Words must be 3-8 letters, no plurals, no proper nouns, no slang. Lines starting with # are ignored.
+
+AIR: port plane line craft bag lock mail ship space strip way field head time lift* raid+* tight show* drop* gun+!
+ALARM: clock+*
+APPLE: pie+* sauce cart+! core+*
+ARM: chair pit band rest hole* lock*
+BACK: bone fire ground hand pack yard stage log lash space stroke track drop door+* seat field* water bench! fill! lit!
+BAKE: sale+*
+BALL: room park point game* gown+* boy!
+BAND: stand wagon width leader* saw*
+BANK: note roll book* card+* loan+*
+BAR: code tender stool+*
+BASE: ball line board camp!
+BASKET: ball case+*
+BATH: robe room tub water
+BEACH: ball+ front house+* towel+* side*
+BEAN: bag stalk pole!
+BED: room time side rock spread bug roll! post* sheet* frame+*
+BEE: hive line keeper
+BELL: hop! boy* tower+*
+BELLY: button+* ache*
+BENCH: mark press+*
+BILL: board fold
+BIRD: cage house song bath seed brain*
+BIRTH: day place mark right* stone
+BLACK: board bird berry mail smith out jack list top! hole+ belt+* tie+* market+!
+BLIND: fold spot+* side*
+BLOCK: head* party+* buster!
+BLOOD: hound stream shot line bath* type+*
+BLUE: berry bird print bell* grass collar+* cheese+* ribbon+!
+BOARD: walk room game+*
+BOAT: house yard! load
+BODY: guard work
+BOMB: shell*
+BOOK: case shelf mark worm store keeper end club+ shop
+BOOT: camp lace*
+BOTTLE: neck cap+*
+BOW: tie+* string!
+BOX: car* office+*
+BOY: friend hood
+BRAIN: storm wash child! wave* power*
+BREAD: crumb box winner* stick
+BREAK: fast down through water! point* even+*
+BREEZE: way!
+BRICK: layer* work* wall+* yard!
+BRIEF: case
+BROAD: cast side! sword* band*
+BROW: beat!
+BRUSH: fire* stroke!
+BUBBLE: gum bath+* wrap+*
+BUCK: shot skin! wheat!
+BULL: dog frog fight horn* pen*
+BURN: out
+BUS: stop+ boy* driver+* load*
+BUTTER: fly milk cup* scotch* nut!
+BUTTON: hole*
+CABIN: fever+*
+CAKE: walk* mix+* pan+*
+CALL: back* sign!
+CAMP: fire site ground*
+CANDLE: light stick wax+*
+CANDY: cane+* bar+* store+*
+CAR: pool port wash+* park+* seat+*
+CARD: board game+* trick+* table+*
+CARE: taker free giver
+CART: wheel
+CASE: work load* study+*
+CAST: iron+* away* off*
+CAT: walk fish nap call*
+CHAIN: saw mail+* link+* store+*
+CHAIR: lift
+CHALK: board
+CHECK: book list mate point out room+*
+CHEESE: cake cloth! burger board+*
+CHICKEN: coop+* soup+* wing+*
+CHILD: hood birth
+CHOP: stick
+CLASS: room mate work*
+CLIP: board
+CLOCK: work wise tower+* face+*
+CLOUD: burst*
+CLUB: house
+COAST: line guard
+COAT: rack+* hanger+* tail*
+COFFEE: cup+* pot+* table+ shop+ break+* bean+* mug+* house+*
+COLLAR: bone
+COLOR: blind
+COME: back
+COOK: book ware out
+CORN: bread field starch! meal* row!
+CORNER: stone
+COTTON: candy+* tail* swab+*
+COUNT: down
+COUNTER: top part* weight*
+COVER: story+* charge+*
+COW: boy girl bell hide* hand* lick!
+CRASH: course+* landing+*
+CREW: cut* neck* mate*
+CROSS: word walk fire* bow over road*
+CROW: bar
+CUP: cake board
+CUT: back* off
+DAY: light dream time break care trip+* off+*
+DEAD: line lock end+* bolt pan! weight! heat+!
+DESK: top lamp+*
+DEW: drop*
+DIAL: tone+*
+DISH: washer cloth* rag water
+DOG: house sled* food+* fight*
+DOLL: house
+DOOR: bell way step knob mat man stop frame+*
+DOWN: town pour load fall hill side time stream turn grade* wind*
+DRAIN: pipe*
+DRAW: bridge back
+DREAM: land boat*
+DRESS: code+* maker*
+DRIFT: wood
+DRIVE: way
+DROP: out kick!
+DRUM: stick beat* roll
+DUMB: bell
+DUST: pan bin* jacket+* storm+* cloth!
+EAR: ring plug drum lobe mark* shot*
+EARTH: quake worm
+EGG: shell plant nog* head* cup* roll+* white+*
+END: zone+* game* table+*
+EYE: brow lid lash ball sight sore witness liner shadow*
+FACE: lift off+* plate* mask+* value+*
+FAIR: way ground* play+*
+FALL: out* back* guy+*
+FARM: house land yard hand
+FAST: food+ lane+* ball track+*
+FATHER: land* hood* figure+*
+FEATHER: weight* bed!
+FIELD: work trip+* goal+* day+* house!
+FINGER: print nail tip
+FIRE: work place man fly arm side wood proof ball wall truck+ alarm+* drill+* pit* storm* house engine+*
+FIRST: aid+ class+* hand
+FISH: bowl hook net* tank+* bone cake* stick+*
+FLAG: pole ship stone!
+FLASH: light back bulb card point*
+FLOOD: light gate* water* plain*
+FLOOR: board plan+* lamp+*
+FLOW: chart*
+FLOWER: pot bed
+FLY: wheel paper trap* weight*
+FOOD: court+* chain+* truck+*
+FOOT: ball print step note path hill hold stool work* locker* loose* wear fall* bridge*
+FORCE: field+*
+FORE: head cast arm man ground word sight
+FOREST: fire+* ranger+*
+FOX: hole glove! trot!
+FRAME: work
+FREE: way style hand lance fall*
+FROG: man*
+FRONT: line* runner* page+* desk+* yard+* door+
+FRUIT: cake fly+* bowl+* salad+*
+FULL: moon+ time+* stop+* house+!
+GAME: show+* plan+* day+* room+*
+GARDEN: hose+* party+* gnome+*
+GATE: way house* keeper crash!
+GIFT: card+ wrap+* shop+*
+GIRL: friend hood*
+GLASS: house! ware*
+GLOVE: box+*
+GOAL: post keeper* line+*
+GOLD: fish mine smith rush+* medal+* leaf+*
+GOLF: ball+ course+* cart+* club+*
+GOOD: will night bye
+GRADE: school+*
+GRAND: stand father mother child son daughter piano+* slam+* master*
+GRAPE: fruit vine
+GRASS: land hopper
+GRAVE: yard stone
+GREEN: house horn! light+ room* bean+* thumb+*
+GROUND: work hog* floor+*
+GUARD: rail dog+* house!
+GUEST: house* room+* list+* book*
+GUM: ball drop
+GUN: shot fire powder smith* point boat*
+HAIL: storm stone*
+HAIR: cut brush style line spray pin* net* dryer+* piece!
+HALF: time way back! moon+* price+*
+HALL: way mark
+HAMMER: head*
+HAND: shake bag book made cuff rail stand ball out gun set print* towel+* brake+*
+HANDLE: bar*
+HANG: over man* nail*
+HARD: ware wood cover back*
+HAT: box* trick+* stand!
+HAY: stack loft* ride* wire!
+HEAD: line light band ache rest stone room set start master way board lamp! hunter* dress! first* wind* count
+HEART: beat break burn land ache felt*
+HEAT: wave+* stroke
+HIDE: away* out
+HIGH: way land light chair school+ rise* tide+* noon+* road+* chair
+HILL: side top
+HOME: work town sick made land run+ page+* base+* plate+* room body* coming*
+HONEY: moon comb bee dew
+HORSE: shoe power back play fly* radish! hair* race+*
+HOT: dog+ cake bed spot* house* plate! line tub+ sauce+*
+HOUSE: work hold boat fly plant keeper guest* party+* coat* wife!
+ICE: berg cream+ cube+* box skate+* pack+* cap* storm+*
+INK: well* blot* jet*
+JACK: pot knife rabbit! hammer
+JAW: bone* breaker*
+JELLY: fish bean
+JET: lag+* stream* ski+* set*
+JUICE: box+*
+JUMP: suit start* rope+* shot+*
+JUNK: yard food+ mail+*
+KEY: board hole note stone chain pad word ring*
+KICK: back off stand start* ball*
+KILL: joy* switch+*
+KNEE: cap pad
+KNIFE: point+*
+KNOCK: out off*
+LADY: bug finger!
+LAMP: shade post light*
+LAND: mark slide lord fill scape lady mine fall* line!
+LAP: top dog*
+LAW: suit maker
+LAYER: cake+*
+LEAP: frog year+*
+LEFT: over hand*
+LEMON: drop+* tree+* juice+*
+LETTER: head* box*
+LIFE: time guard style boat line jacket+ saver* long
+LIFT: off
+LIGHT: house bulb year* weight switch+* show+*
+LILY: pad+*
+LIME: light stone
+LINE: backer* man*
+LIP: stick service+* gloss+*
+LIVE: stock wire*
+LOCK: smith down jaw! out* step!
+LOCKER: room+*
+LOG: book* cabin+* jam+!
+LONG: hand bow* shot* time* boat* horn*
+LOOK: out
+LOOSE: change+* end+* leaf!
+LOVE: bird letter+* seat* sick* song+*
+LUNCH: box break+* room* time
+MAIL: box man room* order+*
+MAIN: land stream frame stay! sail! street+*
+MAN: hole kind power hunt*
+MARKET: place
+MASTER: piece mind class+* key+*
+MATCH: box stick maker* point+*
+MEAL: time*
+MEAT: ball loaf
+MID: night way day field* term! point*
+MILK: shake man
+MINE: field shaft+*
+MONEY: order+* belt+*
+MOON: light shine beam lit* walk* stone!
+MOTH: ball
+MOTHER: board* land* hood* ship* tongue+*
+MOTOR: cycle boat home+*
+MOUSE: trap pad* hole*
+MOUTH: wash piece*
+MUD: slide flap* pack+* bath+*
+NAIL: polish+* file+* brush+*
+NAME: plate* sake* tag+*
+NECK: lace tie line* band*
+NEEDLE: point! work*
+NEST: egg+*
+NET: work
+NEWS: paper letter room cast* stand* flash*
+NIGHT: mare fall gown club life time shift+* stand cap* light* owl+*
+NOSE: bleed dive* band+*
+NOTE: book pad worthy*
+NUT: shell cracker case!
+OAT: meal
+OFF: shoot spring set side line hand* beat! load! shore
+OIL: field rig+* spill+* paint+* skin! lamp+*
+OUT: side door line fit come cast law look put break field post run burst grow last live smart number
+OVER: time come board load flow head look night coat cast draft* dose due hand* hang* haul kill pass rule* sight take turn weight
+PACK: horse! rat+*
+PAD: lock
+PAINT: brush ball
+PAN: cake handle*
+PAPER: back weight work clip boy* trail+* towel+* plane+* cut*
+PARK: way* bench+* ranger+*
+PASS: word port book*
+PATH: way finder*
+PAY: check day back roll load* off phone* wall*
+PEA: nut cock pod! shooter*
+PEN: knife pal+* name+*
+PEPPER: mint corn*
+PET: shop+*
+PICK: pocket axe*
+PIE: crust+* chart+*
+PIG: pen tail skin! sty*
+PILLOW: case fight+* talk+*
+PIN: ball point wheel hole* cushion* stripe*
+PINE: apple cone tree+* needle+*
+PIPE: line dream+*
+PIT: stop+* fall bull+*
+PLACE: mat* card+*
+PLAY: ground mate book house time pen thing* room list* off
+POCKET: book knife* watch+* change+* money+*
+POINT: guard+*
+POLE: vault+*
+POOL: side* table+* hall+*
+POP: corn gun star+* quiz+*
+PORT: hole*
+POST: card man mark office+ code* box*
+POT: hole luck roast+* pie+* belly! shot*
+POWDER: room+* keg+*
+POWER: house boat* plant+* nap+* line* play!
+PRINT: out
+PROOF: read*
+PUNCH: line bowl+* card+*
+PUPPY: love+*
+PUSH: over cart* pin*
+QUARTER: back final master! deck!
+QUICK: sand silver step*
+RABBIT: hole+*
+RACE: track horse car+*
+RAIL: road way car*
+RAIN: bow coat drop fall storm forest check* water maker
+RAT: race+* trap*
+RATTLE: snake
+RED: wood head coat! carpet+ tape+* light+*
+RING: side leader* tone master* worm!
+RIVER: bank bed side boat+*
+ROAD: side block map+* trip+ work kill* runner* sign+*
+ROCK: star+ slide* bottom+* garden+* salt+*
+ROLL: call+* back* over
+ROOF: top garden+* rack+*
+ROOM: mate service+
+ROOT: beer+*
+ROSE: bud wood* water* garden+* bush*
+RUN: way down time* off* away
+RUSH: hour+*
+SAFE: guard house*
+SAIL: boat fish* cloth!
+SALAD: bowl+* bar+* dressing+*
+SALT: water shaker+* pan+* lick+*
+SAND: box paper castle storm stone bank bag bar dune+* pit!
+SAUCE: pan
+SAW: dust mill
+SCARE: crow
+SCHOOL: house* teacher* work* yard bus+*
+SCORE: board card
+SCREEN: play saver* shot writer*
+SCREW: driver ball*
+SEA: shell side food horse weed sick port bed gull lion+* level+* shore breeze+*
+SEARCH: light* engine+* party+*
+SEAT: belt
+SET: back
+SHEEP: dog skin*
+SHELF: life+*
+SHELL: fish* shock!
+SHIP: wreck yard mate shape*
+SHOE: lace horn* box shine* string maker*
+SHOOT: out*
+SHOP: lift keeper talk* front*
+SHORE: line
+SHORT: cut stop bread* hand fall* list* cake wave!
+SHOULDER: blade+* pad+*
+SHOW: case room down boat* stopper* off*
+SIDE: walk line show car kick step track board* dish+* note+*
+SIGN: post*
+SILVER: ware fish* smith* lining+* screen+*
+SKATE: board park*
+SKI: lift+* slope+* pole+*
+SKIN: care* tight*
+SKY: line light lark scraper rocket dive*
+SLAM: dunk+*
+SLEEP: walk over wear*
+SLIDE: show
+SLING: shot
+SLIP: knot* stream* cover!
+SMOKE: stack screen* house! signal+*
+SNAKE: skin* bite*
+SNAP: shot dragon!
+SNOW: ball flake man storm fall board drift plow shoe mobile* cone* globe+* angel+*
+SOAP: box* stone! opera+*
+SOFT: ware ball wood*
+SONG: bird book* writer*
+SOUND: track proof bite+* check* wave*
+SOUP: spoon+* kitchen+*
+SOUR: dough
+SPACE: ship craft suit walk* bar*
+SPEED: boat way* limit+ bump+* trap+*
+SPELL: bound* check*
+SPIN: off*
+SPONGE: cake+*
+SPOT: light check+*
+SPRAY: paint+*
+SPREAD: sheet
+SPRING: board time
+STAGE: coach* hand* fright+*
+STAIR: case way well
+STAND: point still* out* off
+STAR: fish light dust board* struck* ship*
+STATION: wagon+*
+STEAM: boat roller* ship*
+STEP: ladder stool! mother father son child
+STOCK: pile market+* broker* room
+STONE: wall ware* mason!
+STOP: watch light gap* sign+
+STORE: front room house! keeper*
+STORM: cloud+* drain+* door+*
+STORY: book line teller board*
+STREAM: line*
+STREET: light car wise* corner+*
+STRIKE: out*
+STRING: bean+*
+STRIP: mall+*
+SUGAR: cane* coat* cube+*
+SUIT: case
+SUMMER: time camp+*
+SUN: shine flower rise set burn light dial* screen beam block* tan roof spot* stroke* dress*
+SUPER: star market hero power*
+SWEAT: shirt band* shop*
+SWEET: heart bread! pea+* corn* tooth+*
+SWIM: suit wear
+SWITCH: board blade* back!
+SWORD: fish play*
+TABLE: cloth spoon top ware*
+TAIL: gate light spin* coat! bone wind*
+TAKE: out over
+TANK: top+*
+TAP: dance+* root! water+*
+TAPE: worm* measure+*
+TEA: pot cup spoon kettle+* bag room* time* party+*
+TEAM: work mate
+TEAR: drop gas+*
+TERM: paper+*
+TEXT: book
+THUMB: nail tack print*
+THUNDER: storm bolt clap*
+TIDE: water! pool+*
+TIGHT: rope*
+TIME: table line keeper* piece* share* zone+ bomb+* out frame
+TIP: toe
+TOE: nail
+TOOL: box shed+* belt+* kit
+TOOTH: brush paste pick ache
+TOP: soil coat* hat+* notch*
+TOW: truck+*
+TOWN: house hall+
+TRADE: mark off*
+TRAIL: blazer* head* mix+*
+TRAIN: wreck+* station+*
+TRAP: door
+TREE: house top line*
+TRIP: wire*
+TRUCK: load stop+*
+TUG: boat
+TURN: table key over coat! stile!
+TURTLE: neck
+TYPE: writer face cast*
+UNDER: ground cover dog water wear line study* tow* score* way foot*
+UPPER: cut hand+* class+*
+VINE: yard
+WAIST: line band coat*
+WALK: way out*
+WALL: paper flower*
+WAR: path* head lord* time ship zone+*
+WARE: house
+WASH: cloth room basin! board*
+WASTE: land basket* water*
+WATCH: dog man* tower* word! maker*
+WATER: fall melon proof color front mark bed line* park+* shed! slide* way gun+* lily+* side* bottle+* tower+*
+WAVE: length
+WAY: side*
+WEATHER: man vane! proof*
+WEB: site page cam
+WEEK: end day night*
+WHEEL: chair barrow base*
+WHIRL: pool wind
+WHITE: board wash fish* water* cap! collar+* noise+* lie+*
+WILD: life fire cat flower card*
+WILL: power
+WIND: mill shield fall breaker* chime* storm* pipe swept* sock*
+WINDOW: sill pane* shop+* box+*
+WINE: glass cellar+* bottle+* list+*
+WING: span man tip*
+WIRE: tap
+WISH: bone list+*
+WOOD: work land cutter* wind* chuck! pile* shed*
+WORD: play* search+*
+WORK: shop out place load bench book force horse* day station flow sheet week*
+WORM: hole*
+WRIST: watch band
+YARD: stick sale+* work
+YEAR: book long
+ZIP: code+* line
+
+# ---- Expansion: more one-word compounds (added after checkpoint 1 feedback) ----
+AFTER: noon math shock taste thought life word* glow*
+ALLEY: way*
+ANY: way body thing where how one
+ARCH: way*
+ARROW: head*
+ART: work
+ASH: tray
+BARN: yard door+*
+BATTLE: field ship ground* axe*
+BLOW: torch* out*
+BONE: yard* dry+*
+BORDER: line*
+CANNON: ball*
+CARRY: over* out+*
+CHECKER: board*
+CHEER: leader
+CHURCH: yard*
+COPY: right cat writer*
+COURT: yard room house
+CURVE: ball*
+DARE: devil*
+DASH: board
+DATE: line*
+DODGE: ball
+DRY: wall*
+EARTH: bound
+EVER: green
+EVERY: thing body where day* one
+FEED: back
+FOG: horn*
+GANG: plank* way*
+GAS: light*
+GOD: father send* child
+GUESS: work
+GUIDE: book line
+HEM: line*
+HOLD: over* out+*
+HOUR: glass
+HOW: ever
+IRON: clad* work*
+JAIL: break
+KING: pin* fisher!
+LAMB: skin*
+LAY: out* over off
+LEG: work* room
+LET: down*
+LOOP: hole
+MAKE: shift* over
+MELT: down
+MILE: stone
+NEW: born comer found*
+NICK: name
+ODD: ball*
+PATCH: work*
+PAW: print
+PITCH: fork*
+RAG: time*
+REAR: view*
+RIP: tide* cord*
+ROW: boat
+SELL: out
+SHUT: down
+SILK: worm*
+SLOW: down
+SOME: thing body where how time one
+SPEAR: mint head*
+STEAK: house*
+STRAW: berry
+SUB: way
+SURF: board
+TAX: payer*
+THREAD: bare*
+THROUGH: out*
+THROW: back
+TIN: foil*
+TOUCH: down stone*
+TRACK: suit*
+TROUBLE: maker*
+TRY: out
+VOLLEY: ball
+WET: land* suit
+WHAT: ever
+# WHERE: (removed)
+WHISTLE: blower
+WIDE: spread*
+WIPE: out
+WITH: draw hold stand
+WORTH: while*
+WRONG: doer!
+# extra tails on existing heads
+AIR: flow* brush*
+BACK: pedal* story stop* stab*
+BREAD: board*
+DOG: wood*
+DOWN: size* play* shift*
+EAR: ache
+EYE: opener!
+FIRE: fighter light* power*
+FLY: over
+GROUND: swell!
+HAND: craft* writing
+HOME: grown* stead
+HOUSE: mate*
+LIFE: span like
+OFF: stage* screen*
+OUT: house* rank* wit*
+PLAY: wright!
+ROAD: house! way*
+SEA: plane
+SIDE: swipe*
+# STAND: by (2 letters, removed)
+STONE: work*
+TAIL: pipe*
+TOP: side*
+COAT: room*
+WHEEL: house!
+HARD: ball*
+NET: ball*
+FAST: ball
+PIECE: meal* work*
+# ---- Expansion 2: connector words (common compounds whose tail starts more compounds) ----
+DART: board
+DECK: hand* chair
+DIP: stick*
+DOUGH: nut
+DOVE: tail*
+DRAGON: fly
+FLAP: jack!
+FLAT: bed* ware* bread*
+FORK: lift
+GLOW: worm*
+GRID: lock*
+HELP: line*
+JIG: saw
+LOW: land*
+MARSH: land* mallow!
+REST: room
+SLAP: stick*
+TOE: hold*
+BRAKE: light!
+CODE: word*
+BEAR: hug!
+CHECK: box
+DAY: bed* long*
+EGG: beater*
+FIRE: trap* bomb*
+FOOT: rest*
+KEY: stroke*
+LAND: owner*
+NEWS: print* reel*
+OUT: reach* weigh bound* board* cry* source*
+POST: master*
+SAND: man* lot!
+SUN: lit bathe*
+WIND: bag* burn*
+WORK: man* mate* room*
+HAND: pick*
+HORSE: man*
+BOOK: maker*
+BACK: hoe!
+BIRD: call*
+BLACK: ball* smith
+BLUE: jay! print
+BRAIN: teaser*
+BUS: stop+
+CAT: tail! fight!
+CHAIR: man
+CLAY: pot!
+CORN: cob* husk* stalk*
+COW: shed! pat!
+DOG: catcher* tag+*
+DOWN: beat* cast*
+EAR: piece* wax*
+EYE: piece* tooth!
+FISH: tail* wife!
+FOOT: man!
+GOLD: finch!
+HEAD: dress! piece* note! scarf* rest
+HOME: owner maker land
+HOUSE: plant
+LIGHT: ship* house
+MAIL: bag* drop+*
+MILK: weed! shed!
+MOON: rise* struck!
+NIGHT: watch! bird! jar!
+PAPER: weight
+PLAY: date* group* mate
+RAIN: cloud* bird!
+RED: fish* bird* wing! cap!
+ROAD: show* bed!
+SALT: marsh! box!
+SEA: bird* coast* front* wall*
+SHIP: board* mast!
+SKY: way* box!
+SNOW: bank* bird! line*
+STAR: gaze* lit!
+STONE: fly! fish! wash*
+SUN: bird! fish! room*
+TEA: cake* shop*
+TIME: card* lapse!
+TOP: knot! side
+WATER: boy! cress! fowl! hole* log* mill* proof
+WHITE: wall! wing! head*
+WIND: fall
+WOOD: cock! craft* land
+YARD: arm! bird!
+BALL: park
+BOARD: walk
+BOX: wood! kite!
+BED: lamp! pan! stead!
+BELL: bird! flower! ringer!
+CAMP: fire
+CANDLE: maker*
+CASE: book!
+CHAIN: gang!
+CROSS: hatch* bar* walk
+DOOR: way
+DROP: cloth*
+FALL: away!
+FLY: leaf* catcher! fish!
+GAME: keeper* play*
+HOLE: punch+*
+HOOK: worm!
+LINE: dance+*
+LOCK: box!
+MARK: down*
+MILL: stone* pond! race!
+NOTE: card*
+PAD: lock
+PARK: land*
+PIN: point
+PLACE: kick* holder* mat
+POINT: less!
+RING: side
+ROOM: mate
+SHOT: gun
+SPOT: light
+STICK: pin! ball!
+STOP: over* cock!
+TRACK: suit
+TRAP: door
+WALK: way
+WATCH: band* strap!
+WAY: farer! point! side
+WHEEL: chair
+# ---- Expansion 3: systematic pass over common endings ----
+ANGEL: fish* food!
+BAIL: out*
+BARBER: shop*
+BARE: foot back*
+BAY: side!
+BIG: shot* wig!
+BLOW: fish* hole* dryer!
+BODY: shop! guard
+BOOM: town* box!
+BROOM: stick
+BUSH: fire*
+CAVE: man*
+CHANGE: over*
+CHAT: room*
+CHATTER: box!
+CLIFF: top* hanger*
+COAL: mine+* field! face!
+COBBLE: stone*
+COG: wheel!
+COUNTRY: side
+CRAB: cake+* grass!
+CURB: side* stone!
+DARK: room* horse!
+DEATH: trap!
+DINNER: time*
+DOCK: yard* side!
+DORM: room+*
+DUG: out
+ELBOW: room*
+ENTRY: way*
+FAIRY: land* tale!
+FIGURE: head*
+FLIP: side* flop!
+GEAR: box stick*
+GEM: stone
+GHOST: town+* writer*
+GRIND: stone*
+HEAVY: weight
+HEN: house*
+HOBBY: horse!
+HONEY: pot* trap!
+HUB: cap
+JAY: walk
+JOY: stick ride
+JUKE: box
+KIDNEY: bean+* stone!
+LAKE: side front*
+LOWER: case
+LUMBER: yard* jack!
+MAY: fly!
+MEAN: time
+METAL: work*
+MIDDLE: man weight*
+MOUNTAIN: top* side!
+MUG: shot
+MUSIC: box+* stand!
+MUSH: room!
+NEXT: door
+ONCE: over!
+PADDLE: boat* wheel!
+PASS: key*
+PAWN: shop* broker!
+PEACE: time! keeper* maker*
+PEEP: hole* show!
+PIGEON: hole*
+PILL: box*
+PLY: wood*
+POCK: mark!
+POLICE: man
+PONY: tail
+PRIME: time*
+PULL: over
+SCRAP: book yard* heap*
+SHIFT: work*
+SHIRT: tail!
+SHUT: out*
+SICK: room* bed
+SINK: hole*
+SKETCH: book*
+SKID: mark*
+STOVE: top*
+SURE: fire*
+SWAMP: land*
+TIMBER: land!
+TINDER: box!
+TOMB: stone*
+TORCH: light*
+TOY: shop* box*
+TREAD: mill
+TREND: line!
+VIEW: point finder
+VOICE: print!
+WHEAT: field*
+WHET: stone!
+WONDER: land
+# more tails for existing heads
+BACK: light* room*
+BED: head!
+BIRD: dog!
+BLACK: fly! spot!
+
+BREAD: line*
+CASE: book!
+CHECK: mark
+COTTON: wood!
+COUNTER: point!
+DEAD: fall! wood!
+DOG: fish!
+FISH: monger!
+FLAT: line* top! foot! fish!
+GREEN: fly!
+GUN: man* dog!
+HAND: over*
+HARD: line* top!
+HEART: wood!
+HORSE: man*
+HOT: pot! shot*
+HOUSE: top!
+ICE: house!
+IRON: wood!
+LION: fish!
+MATCH: book* wood!
+MID: town*
+NIGHT: spot!
+OFF: road*
+PAN: fish!
+PAPER: mill!
+PIN: head*
+PLUG: hole!
+RAIL: yard*
+RAT: tail!
+ROCK: fall*
+SAND: trap+* fly!
+SET: point+*
+SHOW: man* time*
+SIDE: light!
+SKY: walk*
+SNOW: field!
+STAGE: door+*
+STAR: gazer!
+STOCK: yard*
+STORY: time*
+STRAW: man*
+SUMMER: house!
+SUN: fish!
+SWALLOW: tail!
+TABLE: land!
+TAP: room!
+TENDER: foot!
+TIDE: mark!
+TIP: top!
+WAR: horse* room+*
+WATER: table! wheel*
+WEB: foot!
+WELL: head!
+WHITE: out* paper!
+WORK: table* top!
+WORM: wood!
+BAR: room* top!
+BRIDGE: head!
+BORDER: land!
+CROP: land!
