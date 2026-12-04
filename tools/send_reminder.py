@@ -5,14 +5,21 @@ Environment:
   MAIL_USERNAME, MAIL_PASSWORD  Gmail address + app password (repo secrets)
   MAIL_TO                       recipient (repo secret)
   GAME_URL                      link to the game
-  CRON                          the cron expression that triggered this run (empty if manual)
-  SEND_HOUR                     local hour the reminder is meant for (default 6)
+  EVENT                         GitHub event name: "schedule" or "workflow_dispatch"
+  SEND_HOUR                     Pacific hour the reminder is meant for (default 6)
 
-GitHub cron runs in UTC, so the workflow fires at two UTC times one hour apart.
-Exactly one of them is the right one for Pacific time on any given day (it
-depends on daylight saving); this script sends only from that one.
+GitHub's cron is best-effort: runs can start late or be skipped entirely. So the
+workflow fires every 30 minutes through the morning, and the first run that lands
+inside the send window sends. Later runs see today's email in the Gmail Sent folder
+(IMAP, same app password) and skip it. If that lookup fails, only the first slot
+(~10 min before SEND_HOUR) sends, so a broken lookup never causes duplicates.
+
+Manual runs always send, with a "[test]" subject, and never suppress the daily one.
 """
 import datetime as dt
+import email
+import email.policy
+import imaplib
 import os
 import smtplib
 import sys
@@ -29,27 +36,51 @@ DIFF_NOTE = {
     "medium": "Medium",
     "hard": "Hard",
 }
+EARLY_MIN = 15      # a run may send up to this many minutes before SEND_HOUR
+WINDOW_HOURS = 3    # ...and until this many hours after it
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def should_send(now_utc, cron, send_hour):
-    """True if this run is the one meant for send_hour Pacific today."""
-    if not cron:  # manual run (workflow_dispatch): always send
-        return True
-    minute, hour = cron.split()[:2]
-    offset_h = int(now_utc.astimezone(TZ).utcoffset().total_seconds() // 3600)  # -7 or -8
-    # Local time this cron slot corresponds to today:
-    local_hour = (int(hour) + offset_h) % 24
-    # Slots are scheduled ~10 min before the hour (e.g. 5:50) to absorb GitHub's delay.
-    target = (send_hour - 1) % 24 if int(minute) >= 30 else send_hour
-    return local_hour == target
+def in_window(now_local, send_hour):
+    """True if now_local is within the morning send window."""
+    start = now_local.replace(hour=send_hour, minute=0, second=0, microsecond=0) - dt.timedelta(minutes=EARLY_MIN)
+    return start <= now_local < start + dt.timedelta(minutes=EARLY_MIN, hours=WINDOW_HOURS)
+
+
+def first_slot(now_local, send_hour):
+    """Fallback when the Sent-folder lookup fails: only the slot just before SEND_HOUR sends."""
+    start = now_local.replace(hour=send_hour, minute=0, second=0, microsecond=0) - dt.timedelta(minutes=EARLY_MIN)
+    return start <= now_local < start + dt.timedelta(minutes=EARLY_MIN + 15)
+
+
+def already_sent(subject, today, user, password):
+    """True if a message with exactly this subject is in the Gmail Sent folder since yesterday."""
+    with imaplib.IMAP4_SSL("imap.gmail.com", timeout=30) as m:
+        m.login(user, password)
+        _, boxes = m.list()
+        sent = next((b.decode().rsplit(' "/" ', 1)[1] for b in boxes if b and r"\Sent" in b.decode()), None)
+        if sent is None:
+            raise RuntimeError(r"no \Sent mailbox found")
+        m.select(sent, readonly=True)
+        y = today - dt.timedelta(days=1)
+        _, data = m.search(None, "SINCE", f"{y.day:02d}-{MONTHS[y.month - 1]}-{y.year}", "SUBJECT", '"Links"')
+        for num in data[0].split()[-50:]:
+            _, parts = m.fetch(num, "(BODY.PEEK[HEADER.FIELDS (SUBJECT)])")
+            raw = next((x[1] for x in parts if isinstance(x, tuple)), b"")
+            got = email.message_from_bytes(raw, policy=email.policy.default)["Subject"]
+            if got and str(got).strip() == subject:
+                return True
+    return False
 
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    cron = os.environ.get("CRON", "").strip()
+    now_local = now.astimezone(TZ)
+    manual = os.environ.get("EVENT", "") != "schedule"
     send_hour = int(os.environ.get("SEND_HOUR", "6"))
-    if not should_send(now, cron, send_hour):
-        print(f"Not the right slot for {send_hour}:00 Pacific (cron {cron!r}); skipping.")
+    user, password = os.environ["MAIL_USERNAME"], os.environ["MAIL_PASSWORD"]
+    if not manual and not in_window(now_local, send_hour):
+        print(f"{now_local:%H:%M} Pacific is outside the {send_hour}:00 send window; skipping.")
         return
 
     puzzles = generate.read_puzzles()
@@ -74,14 +105,30 @@ def main():
         if remaining < 30:
             lines += ["", f"(Only {remaining} puzzles left after today. Time to generate more.)"]
 
+    try:
+        sent = already_sent(subject, today, user, password)
+        print(f"Sent-folder check: today's email {'already sent' if sent else 'not sent yet'}.")
+    except Exception as e:  # noqa: BLE001
+        sent = None
+        print(f"Sent-folder check failed ({e!r}); falling back to the first slot only.")
+
+    if manual:
+        subject = "[test] " + subject
+    elif sent:
+        print(f"Already sent {subject!r} today; skipping.")
+        return
+    elif sent is None and not first_slot(now_local, send_hour):
+        print("Not the first slot and can't confirm whether it was sent; skipping to avoid duplicates.")
+        return
+
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = f"Links <{os.environ['MAIL_USERNAME']}>"
+    msg["From"] = f"Links <{user}>"
     msg["To"] = os.environ["MAIL_TO"]
     msg.set_content("\n".join(lines) + "\n")
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
-        s.login(os.environ["MAIL_USERNAME"], os.environ["MAIL_PASSWORD"])
+        s.login(user, password)
         s.send_message(msg)
     print(f"Sent: {subject}")
 

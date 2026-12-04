@@ -2,13 +2,15 @@ name: Daily reminder
 
 on:
   schedule:
-    # 6:00 AM Pacific. GitHub cron is UTC and often runs a few minutes late, so
-    # we fire ~10 min early at both candidate hours:
-    #   12:50 UTC = 5:50 AM PDT (summer)   13:50 UTC = 5:50 AM PST (winter)
-    # tools/send_reminder.py sends only from the slot that matches today's offset.
-    - cron: "50 12 * * *"
-    - cron: "50 13 * * *"
-  workflow_dispatch: {}   # "Run workflow" button / `gh workflow run reminder.yml` sends a test email
+    # 6:00 AM Pacific. GitHub cron is UTC, best-effort, and sometimes skips runs, so
+    # we fire every 30 min from 12:20 to 15:50 UTC (4:20-7:50 AM PST, 5:20-8:50 AM PDT).
+    # tools/send_reminder.py sends from the first run inside the 5:45-9:00 AM window
+    # and the rest see the email in Gmail's Sent folder and skip.
+    - cron: "20,50 12-15 * * *"
+  workflow_dispatch: {}   # "Run workflow" button / `gh workflow run reminder.yml` sends a [test] email
+
+concurrency:
+  group: reminder   # never two runs at once, so the Sent-folder check can't race
 
 permissions:
   contents: read
@@ -28,7 +30,7 @@ jobs:
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           GAME_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          CRON: ${{ github.event.schedule }}
+          EVENT: ${{ github.event_name }}
           SEND_HOUR: "6"
         run: python tools/send_reminder.py
       - name: Keep schedule alive

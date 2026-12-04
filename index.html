@@ -56,6 +56,8 @@
     display: grid; place-items: center; justify-self: end;
   }
   .icon-btn:focus-visible { outline: 2px solid var(--solved); outline-offset: 2px; }
+  .icon-btn.left { justify-self: start; }
+  .icon-btn svg { width: 18px; height: 18px; }
 
   main {
     flex: 1 1 auto;
@@ -122,6 +124,11 @@
   #result .links b { color: var(--ink); font-weight: 600; }
   #result .links .dot { color: var(--line-strong); margin: 0 1px; }
   #result .later { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  #result .another {
+    margin-top: 14px; padding: 8px 16px; border-radius: 999px;
+    border: 1.5px solid var(--ink); background: #fff; color: var(--ink);
+    font: 600 14px var(--font); cursor: pointer;
+  }
 
   .message { margin: auto; text-align: center; max-width: 320px; color: var(--muted); line-height: 1.5; }
   .message h2 { color: var(--ink); font-size: 20px; margin: 0 0 6px; }
@@ -186,7 +193,7 @@
 </head>
 <body>
 <header>
-  <span></span>
+  <span id="adminSlot"></span>
   <div class="title">
     <h1>Links</h1>
     <div class="date" id="date"></div>
@@ -244,19 +251,48 @@
   const puzzles = decode(DATA.data);
   const params = new URLSearchParams(location.search);
   const today = laToday();
-  let index = Math.round((isoToUTC(today) - isoToUTC(DATA.launch)) / DAY_MS); // 0-based
-  if (params.has("p")) index = Math.max(0, parseInt(params.get("p"), 10) - 1); // ?p=N for testing
-  const dateLabel = params.has("p") ? fmtDate(new Date(isoToUTC(DATA.launch) + index * DAY_MS).toISOString().slice(0, 10)) : fmtDate(today);
+  const todayIndex = Math.round((isoToUTC(today) - isoToUTC(DATA.launch)) / DAY_MS); // 0-based
+  // ?p=N opens puzzle N as a practice round: its progress is kept apart from today's.
+  const practice = params.has("p");
+  const index = practice ? Math.max(0, (parseInt(params.get("p"), 10) || 1) - 1) : todayIndex;
+  const dateLabel = practice ? "Practice" : fmtDate(today);
 
   // ---------- storage (today's progress + first-visit flag only) ----------
   function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
   function save(s) { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} }
+
+  // ---------- admin (this browser only): ?admin=1 turns it on, ?admin=0 turns it off ----------
+  if (params.has("admin")) {
+    const s = load();
+    if (params.get("admin") === "0") delete s.admin; else s.admin = 1;
+    save(s);
+    params.delete("admin");
+    const q = params.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
   const stored = load();
+  const admin = !!stored.admin;
+  function playRandom() {
+    // Any puzzle except today's, preferring ones not yet practiced.
+    const others = [...puzzles.keys()].filter(i => i !== todayIndex && i !== index);
+    const seen = new Set(load().practiced || []);
+    const fresh = others.filter(i => !seen.has(i));
+    const pool = fresh.length ? fresh : others;
+    if (pool.length) location.search = "?p=" + (pool[Math.floor(Math.random() * pool.length)] + 1);
+  }
 
   // ---------- elements ----------
   const $ = id => document.getElementById(id);
   const board = $("board"), resultEl = $("result"), kb = $("keyboard"), main = $("main");
   $("date").textContent = index >= 0 && index < puzzles.length ? `No. ${index + 1} · ${dateLabel}` : dateLabel;
+  if (admin) {
+    const b = document.createElement("button");
+    b.className = "icon-btn left"; b.id = "randomBtn";
+    b.setAttribute("aria-label", "Play a random puzzle"); b.title = "Play a random puzzle";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
+    b.onclick = playRandom;
+    $("adminSlot").replaceWith(b);
+  }
 
   // ---------- help ----------
   const help = $("help");
@@ -298,8 +334,9 @@
   const last = words.length - 1;
   // per word: revealed letter count (>=1), status: "given" | "open" | "solved" | "revealed"
   let state;
-  if (stored.day === index && stored.revealed && stored.revealed.length === words.length) {
-    state = { revealed: stored.revealed, status: stored.status };
+  const saved = practice ? (stored.practice || {}) : stored;
+  if (saved.day === index && saved.revealed && saved.revealed.length === words.length) {
+    state = { revealed: saved.revealed, status: saved.status };
   } else {
     state = {
       revealed: words.map(w => 1),
@@ -311,7 +348,9 @@
 
   function persist() {
     const s = load();
-    s.day = index; s.revealed = state.revealed; s.status = state.status;
+    const rec = practice ? (s.practice = s.practice || {}) : s;
+    rec.day = index; rec.revealed = state.revealed; rec.status = state.status;
+    if (practice && done() && !(s.practiced || []).includes(index)) s.practiced = [...(s.practiced || []), index];
     save(s);
   }
   const done = () => state.status.every(s => s !== "open");
@@ -448,7 +487,9 @@
     const links = words.slice(0, -1).map((w, i) =>
       `<span><b>${w}</b><span class="dot">·</span><b>${words[i + 1]}</b></span>`).join("");
     resultEl.innerHTML = `<div class="line">${line}</div><div class="links">${links}</div>` +
-      `<div class="later">See you tomorrow.</div>`;
+      (practice ? "" : `<div class="later">See you tomorrow.</div>`) +
+      (admin ? `<button class="another" id="another">Play a random one</button>` : "");
+    if (admin) $("another").onclick = playRandom;
     sizeTiles();
     requestAnimationFrame(() => resultEl.classList.add("show"));
     if (!animate) resultEl.style.transition = "none";
@@ -482,6 +523,7 @@
   document.addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (help.classList.contains("open")) { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); closeHelp(); } return; }
+    if (e.key === "Enter" && (e.target.id === "randomBtn" || e.target.id === "another")) return;
     if (e.key === "Enter") { e.preventDefault(); submit(); }
     else if (e.key === "Backspace") { e.preventDefault(); back(); }
     else if (/^[a-z]$/i.test(e.key)) type(e.key.toUpperCase());

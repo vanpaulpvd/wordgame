@@ -29,7 +29,18 @@ Today's puzzle is number `days since launch + 1`, where "today" is the calendar 
 each slot a difficulty from that date's weekday. If the list runs out, the game shows a
 friendly "out of puzzles" message.
 
-Add `?p=N` to the URL to open puzzle N directly (handy for testing; it does spoil future days).
+Add `?p=N` to the URL to open puzzle N as a practice round (it does spoil future days).
+Practice progress is saved separately, so it never touches today's puzzle.
+
+### Admin mode (random puzzles)
+
+Open the site once with **`?admin=1`** (e.g. `https://vanpaulpvd.github.io/wordgame/?admin=1`).
+That browser gets a dice button in the top-left corner and a "Play a random one" button after
+each finished puzzle. Each opens a random puzzle as a practice round. Puzzles you've already
+practiced are skipped until you've done them all. `?admin=0` turns it off.
+
+This is per-browser (a flag in `localStorage`), not real security. The site is static, so
+anyone who knows the trick could do the same. It only keeps the button out of everyone else's view.
 
 The puzzle data is XOR'd and base64-encoded so answers aren't readable at a glance.
 It is not secret: `python tools/generate.py show` decodes it.
@@ -86,16 +97,22 @@ gh secret set MAIL_TO
 gh workflow run reminder.yml    # send a test email now
 ```
 
+### Reliability
+
+GitHub's scheduler is best-effort: runs often start late, and some are skipped entirely.
+So the workflow fires every 30 minutes, from about 5:50 to 8:50 AM Pacific. The first run
+that lands in the send window (5:45–9:00 AM) sends the email. Later runs look in your Gmail
+**Sent** folder (over IMAP, with the same app password), find today's subject, and skip.
+If that lookup ever fails, only the first slot is allowed to send, so you never get duplicates.
+
+Manual runs (`gh workflow run reminder.yml`) always send, with a `[test]` subject, and never
+suppress the real daily email. Their log also shows whether the Sent-folder check works.
+GitHub emails you if a run fails.
+
 ### Changing the reminder time
 
-GitHub cron uses UTC and is often several minutes late. The workflow therefore fires about
-10 minutes early at **both** candidate UTC hours (one for daylight time, one for standard
-time), and the script sends only from the slot that matches today's Pacific offset.
-For 6:00 AM Pacific that is `50 12 * * *` and `50 13 * * *` with `SEND_HOUR: "6"`.
-
-To use another hour H (Pacific), set `SEND_HOUR: "H"` and change both crons to
-`50 (H+6) * * *` and `50 (H+7) * * *` (modulo 24). Example for 7:00 AM: `50 13` and
-`50 14`, with `SEND_HOUR: "7"`.
+Set `SEND_HOUR: "H"` (Pacific) and change the cron to `20,50 (H+6)-(H+9) * * *` (UTC hours;
+both daylight and standard time are covered). Example for 7:00 AM: `20,50 13-16 * * *`.
 
 GitHub pauses scheduled workflows after 60 days without repo activity. The workflow
 re-enables itself on every run to prevent that.
